@@ -1,9 +1,5 @@
-import type { Product, SortField, SortOrder } from '../model/types'
-
-interface FetchProductsResult {
-  products: Product[]
-  total: number
-}
+import type { SortField, SortOrder, FetchProductsResult } from '../model/types'
+import { API_BASE_URL } from '@/shared/config'
 
 export async function fetchProducts(
   page: number,
@@ -24,8 +20,8 @@ export async function fetchProducts(
   }
 
   const base = search.trim()
-    ? `https://dummyjson.com/products/search?q=${encodeURIComponent(search)}&`
-    : 'https://dummyjson.com/products?'
+    ? `${API_BASE_URL}/products/search?q=${encodeURIComponent(search)}&`
+    : `${API_BASE_URL}/products?`
 
   const response = await fetch(base + params.toString())
   const data = await response.json()

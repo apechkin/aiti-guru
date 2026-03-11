@@ -8,7 +8,7 @@ interface CheckboxProps {
   label?: string
 }
 
-export default function Checkbox({ id, checked, onChange, label }: CheckboxProps) {
+export function Checkbox({ id, checked, onChange, label }: CheckboxProps) {
   return (
     <label htmlFor={id} className="my-1 flex cursor-pointer items-center gap-2.5 select-none">
       <div className="relative h-5 w-5 shrink-0">
@@ -23,7 +23,7 @@ export default function Checkbox({ id, checked, onChange, label }: CheckboxProps
           {checked && <Check size={12} strokeWidth={3} className="text-white" />}
         </div>
       </div>
-      {label && <span className="text-base font-medium text-label">{label}</span>}
+      {label && <span className="text-text-muted text-base font-medium">{label}</span>}
     </label>
   )
 }

@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { LoginPage } from '@/pages/login'
 import { ProductsPage } from '@/pages/products'
-import ProtectedRoute from './router/ProtectedRoute'
+import { ProtectedRoute } from './router/ProtectedRoute'
 
 function App() {
   return (

@@ -1,1 +1,1 @@
-export { default as ProductsPage } from './ui/ProductsPage'
+export { ProductsPage } from './ui/ProductsPage'

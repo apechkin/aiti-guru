@@ -7,24 +7,35 @@
 @import "@fontsource/open-sans/500.css";
 @import "@fontsource/open-sans/600.css";
 @import "@fontsource/open-sans/700.css";
+@import "@fontsource/cairo/700.css";
+@import "@fontsource/roboto-mono/400.css";
 
 @theme {
   --font-inter: "Inter", sans-serif;
   --font-open-sans: "Open Sans", sans-serif;
-  --color-form-bg-start: #F3F3F3;
-  --color-page-bg: #F9F9F9;
+  --font-cairo: "Cairo", sans-serif;
+  --font-roboto-mono: "Roboto Mono", monospace;
+  --color-surface: #F6F6F6;
   --color-muted: #e0e0e0;
   --color-input-border: #ededed;
   --color-input-icon: #c9c9c9;
   --color-primary-outline: #367aff;
   --color-primary: #242edb;
   --color-primary-hover: #1b24c0;
+  --color-text-muted: #9c9c9c;
+  --color-text-primary: #222222;
+  --color-subheading: #333333;
+  --color-table-header: #b2b3b9;
+  --color-checkbox-checked: #3c538e;
+  --color-pagination-muted: #969b9f;
+  --color-pagination-active: #797fea;
+  --color-rating-bad: #f11010;
+  --color-image-placeholder: #c4c4c4;
   --shadow-btn-primary: inset 0 -2px 0 1px rgba(0,0,0,.08), 0 8px 8px 0 rgba(54,122,255,.03);
-  --radius-card: 34px;
-  --radius-card-inner: 33px;
   --shadow-card: 0 24px 32px 0 rgba(0, 0, 0, 0.04);
   --shadow-inner: inset 0 4px 4px rgba(0, 0, 0, 0.17);
-  --color-label: #9c9c9c;
+  --radius-card: 34px;
+  --radius-card-inner: 33px;
 }
 
 @utility form-label {
@@ -63,6 +74,34 @@
   @apply border-indigo-600 bg-indigo-600;
 }
 
+@utility checkbox-table {
+  @apply flex w-[22px] min-h-[22px] max-w-[22px] cursor-pointer items-center justify-center rounded border border-table-header bg-transparent transition-colors duration-150;
+}
+
+@utility checkbox-table-checked {
+  @apply bg-checkbox-checked;
+}
+
+@utility scrollbar-thin-hover {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 4px;
+    transition: background 0.2s;
+  }
+  &:hover::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+  }
+}
+
 
 * {
   box-sizing: border-box;
@@ -70,5 +109,15 @@
 
 body {
   margin: 0;
-  color: #232323;
+  color: var(--color-text-primary);
+}
+
+@utility progress-fill-loading {
+  width: var(--progress-w, 0%);
+  transition-duration: 2000ms;
+}
+
+@utility progress-fill-done {
+  width: var(--progress-w, 0%);
+  transition-duration: 300ms;
 }

@@ -12,8 +12,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource/cairo": "^5.2.7",
     "@fontsource/inter": "^5.2.8",
     "@fontsource/open-sans": "^5.2.7",
+    "@fontsource/roboto-mono": "^5.2.8",
     "@tailwindcss/vite": "^4.2.1",
     "lucide-react": "^0.577.0",
     "react": "^19.2.0",

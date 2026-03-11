@@ -1,1 +1,1 @@
-export { default as AddProductModal } from './ui/AddProductModal'
+export { AddProductModal } from './ui/AddProductModal'

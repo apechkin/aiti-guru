@@ -1,8 +1,8 @@
 import { ProductsTable } from '@/widgets/products-table'
 
-export default function ProductsPage() {
+export function ProductsPage() {
   return (
-    <div className="font-open-sans min-h-screen bg-white">
+    <div className="font-open-sans bg-surface flex min-h-screen flex-col gap-7.5 pt-5">
       <ProductsTable />
     </div>
   )

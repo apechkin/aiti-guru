@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 import { X } from 'lucide-react'
-import { FieldError } from '@/shared/ui/FieldError'
+import { ModalField } from './ModalField'
 
 interface AddProductModalProps {
   onClose: () => void
@@ -21,7 +21,7 @@ interface FormErrors {
   sku?: string
 }
 
-export default function AddProductModal({ onClose, onSuccess }: AddProductModalProps) {
+export function AddProductModal({ onClose, onSuccess }: AddProductModalProps) {
   const [fields, setFields] = useState<FormFields>({ title: '', price: '', brand: '', sku: '' })
   const [errors, setErrors] = useState<FormErrors>({})
 
@@ -31,13 +31,15 @@ export default function AddProductModal({ onClose, onSuccess }: AddProductModalP
     if (!fields.price.trim()) newErrors.price = 'Обязательное поле'
     else if (isNaN(Number(fields.price)) || Number(fields.price) <= 0)
       newErrors.price = 'Введите корректную цену'
+    else if (!/^\d+(\.\d{1,2})?$/.test(fields.price))
+      newErrors.price = 'Не более двух знаков после запятой'
     if (!fields.brand.trim()) newErrors.brand = 'Обязательное поле'
     if (!fields.sku.trim()) newErrors.sku = 'Обязательное поле'
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (validate()) {
       onSuccess()
@@ -58,65 +60,51 @@ export default function AddProductModal({ onClose, onSuccess }: AddProductModalP
       onClick={onClose}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="add-product-title"
         className="mx-4 w-[480px] max-w-full rounded-xl bg-white p-6 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-gray-900">Добавить товар</h2>
-          <button onClick={onClose} className="cursor-pointer text-gray-400 hover:text-gray-600">
-            <X size={20} />
+          <h2 id="add-product-title" className="text-lg font-semibold text-gray-900">Добавить товар</h2>
+          <button aria-label="Закрыть" onClick={onClose} className="cursor-pointer text-gray-400 hover:text-gray-600">
+            <X size={20} aria-hidden="true" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="mb-1 block text-sm font-medium text-gray-700">Наименование</label>
-            <input
-              type="text"
-              value={fields.title}
-              onChange={(e) => handleChange('title', e.target.value)}
-              placeholder="Введите наименование"
-              className={`w-full rounded-lg border px-3 py-2.5 text-sm transition outline-none focus:ring-2 focus:ring-indigo-500 ${errors.title ? 'border-red-400' : 'border-gray-300 focus:border-indigo-500'}`}
-            />
-            <FieldError msg={errors.title} />
-          </div>
-
-          <div>
-            <label className="mb-1 block text-sm font-medium text-gray-700">Цена</label>
-            <input
-              type="number"
-              value={fields.price}
-              onChange={(e) => handleChange('price', e.target.value)}
-              placeholder="0"
-              min="0"
-              className={`w-full rounded-lg border px-3 py-2.5 text-sm transition outline-none focus:ring-2 focus:ring-indigo-500 ${errors.price ? 'border-red-400' : 'border-gray-300 focus:border-indigo-500'}`}
-            />
-            <FieldError msg={errors.price} />
-          </div>
-
-          <div>
-            <label className="mb-1 block text-sm font-medium text-gray-700">Вендор</label>
-            <input
-              type="text"
-              value={fields.brand}
-              onChange={(e) => handleChange('brand', e.target.value)}
-              placeholder="Введите вендора"
-              className={`w-full rounded-lg border px-3 py-2.5 text-sm transition outline-none focus:ring-2 focus:ring-indigo-500 ${errors.brand ? 'border-red-400' : 'border-gray-300 focus:border-indigo-500'}`}
-            />
-            <FieldError msg={errors.brand} />
-          </div>
-
-          <div>
-            <label className="mb-1 block text-sm font-medium text-gray-700">Артикул</label>
-            <input
-              type="text"
-              value={fields.sku}
-              onChange={(e) => handleChange('sku', e.target.value)}
-              placeholder="Введите артикул"
-              className={`w-full rounded-lg border px-3 py-2.5 text-sm transition outline-none focus:ring-2 focus:ring-indigo-500 ${errors.sku ? 'border-red-400' : 'border-gray-300 focus:border-indigo-500'}`}
-            />
-            <FieldError msg={errors.sku} />
-          </div>
+          <ModalField
+            label="Наименование"
+            value={fields.title}
+            onChange={(e) => handleChange('title', e.target.value)}
+            placeholder="Введите наименование"
+            error={errors.title}
+          />
+          <ModalField
+            label="Цена"
+            type="number"
+            value={fields.price}
+            onChange={(e) => handleChange('price', e.target.value)}
+            placeholder="0"
+            min="0"
+            step="0.01"
+            error={errors.price}
+          />
+          <ModalField
+            label="Вендор"
+            value={fields.brand}
+            onChange={(e) => handleChange('brand', e.target.value)}
+            placeholder="Введите вендора"
+            error={errors.brand}
+          />
+          <ModalField
+            label="Артикул"
+            value={fields.sku}
+            onChange={(e) => handleChange('sku', e.target.value)}
+            placeholder="Введите артикул"
+            error={errors.sku}
+          />
 
           <div className="flex gap-3 pt-2">
             <button
@@ -128,7 +116,7 @@ export default function AddProductModal({ onClose, onSuccess }: AddProductModalP
             </button>
             <button
               type="submit"
-              className="flex-1 cursor-pointer rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-700"
+              className="flex-1 cursor-pointer rounded-lg bg-primary hover:bg-primary-hover px-4 py-2.5 text-sm font-medium text-white transition"
             >
               Добавить
             </button>

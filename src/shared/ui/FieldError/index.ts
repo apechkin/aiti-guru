@@ -1,1 +1,1 @@
-export { default as FieldError } from './FieldError'
+export { FieldError } from './FieldError'

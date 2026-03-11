@@ -11,3 +11,8 @@ export interface Product {
 
 export type SortField = 'title' | 'rating' | 'price'
 export type SortOrder = 'asc' | 'desc'
+
+export interface FetchProductsResult {
+  products: Product[]
+  total: number
+}

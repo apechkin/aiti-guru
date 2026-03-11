@@ -8,17 +8,19 @@ interface FormFieldProps {
   value: string
   onChange: (e: ChangeEvent<HTMLInputElement>) => void
   error?: string
+  placeholder?: string
   leftIcon: ReactNode
   rightSlot?: ReactNode
 }
 
-export default function FormField({
+export function FormField({
   id,
   label,
   type = 'text',
   value,
   onChange,
   error,
+  placeholder,
   leftIcon,
   rightSlot,
 }: FormFieldProps) {
@@ -34,6 +36,7 @@ export default function FormField({
           type={type}
           value={value}
           onChange={onChange}
+          placeholder={placeholder}
           className={`form-input ${error ? 'border-red-400' : 'focus:border-indigo-500'}`}
         />
         {rightSlot}

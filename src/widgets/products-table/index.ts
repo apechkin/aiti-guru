@@ -1,1 +1,1 @@
-export { default as ProductsTable } from './ui/ProductsTable'
+export { ProductsTable } from './ui/ProductsTable'

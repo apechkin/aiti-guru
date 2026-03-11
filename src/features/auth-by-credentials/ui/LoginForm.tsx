@@ -1,29 +1,28 @@
 import { useState } from 'react'
 import { User, Lock, Eye, EyeOff, X, Loader2 } from 'lucide-react'
-import { saveToken } from '@/shared/lib/auth'
 import { FormField } from '@/shared/ui/FormField'
 import { FieldError } from '@/shared/ui/FieldError'
 import { Checkbox } from '@/shared/ui/Checkbox'
+import { useLogin } from '../model/useLogin'
 
 interface FormErrors {
   login?: string
   password?: string
-  api?: string
 }
 
 interface LoginFormProps {
   onSuccess: () => void
 }
 
-export default function LoginForm({ onSuccess }: LoginFormProps) {
+export function LoginForm({ onSuccess }: LoginFormProps) {
   const [login, setLogin] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [rememberMe, setRememberMe] = useState(false)
   const [errors, setErrors] = useState<FormErrors>({})
-  const [isLoading, setIsLoading] = useState(false)
+  const { login: submitLogin, isLoading, apiError } = useLogin(onSuccess)
 
-  function handleChange(field: keyof Omit<FormErrors, 'api'>, setter: (val: string) => void) {
+  function handleChange(field: keyof FormErrors, setter: (val: string) => void) {
     return (e: React.ChangeEvent<HTMLInputElement>) => {
       setter(e.target.value)
       if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }))
@@ -42,29 +41,7 @@ export default function LoginForm({ onSuccess }: LoginFormProps) {
     }
 
     setErrors({})
-    setIsLoading(true)
-
-    try {
-      const response = await fetch('https://dummyjson.com/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: login, password, expiresInMins: 30 }),
-      })
-
-      const data = await response.json()
-
-      if (!response.ok) {
-        setErrors({ api: data.message ?? 'Ошибка авторизации' })
-        return
-      }
-
-      saveToken(data.accessToken, rememberMe)
-      onSuccess()
-    } catch {
-      setErrors({ api: 'Не удалось подключиться к серверу' })
-    } finally {
-      setIsLoading(false)
-    }
+    await submitLogin(login, password, rememberMe)
   }
 
   return (
@@ -79,7 +56,7 @@ export default function LoginForm({ onSuccess }: LoginFormProps) {
           {/* Header */}
           <div className="flex flex-col gap-3 text-center">
             <h1 className="text-2xl font-semibold md:text-3xl lg:text-[40px]">Добро пожаловать!</h1>
-            <p className="text-label text-lg font-medium">Пожалуйста, авторизируйтесь</p>
+            <p className="text-text-muted text-lg font-medium">Пожалуйста, авторизируйтесь</p>
           </div>
 
           <form onSubmit={handleSubmit} className="flex w-full flex-col gap-y-4">
@@ -117,10 +94,11 @@ export default function LoginForm({ onSuccess }: LoginFormProps) {
               rightSlot={
                 <button
                   type="button"
+                  aria-label={showPassword ? 'Скрыть пароль' : 'Показать пароль'}
                   onClick={() => setShowPassword((v) => !v)}
                   className="input-icon-right"
                 >
-                  {showPassword ? <Eye size={24} /> : <EyeOff size={24} />}
+                  {showPassword ? <Eye size={24} aria-hidden="true" /> : <EyeOff size={24} aria-hidden="true" />}
                 </button>
               }
             />
@@ -134,7 +112,7 @@ export default function LoginForm({ onSuccess }: LoginFormProps) {
             />
 
             {/* API error */}
-            <FieldError msg={errors.api} />
+            <FieldError msg={apiError} />
 
             {/* Submit button */}
             <button type="submit" disabled={isLoading} className="btn btn-primary">
@@ -145,17 +123,15 @@ export default function LoginForm({ onSuccess }: LoginFormProps) {
             {/* Divider */}
             <div className="flex items-center gap-3">
               <div className="form-divider-line" />
-              <span className="font-inter text-label text-base leading-6 font-medium">
-                или
-              </span>
+              <span className="font-inter text-text-muted text-base leading-6 font-medium">или</span>
               <div className="form-divider-line" />
             </div>
           </form>
 
           {/* Register link */}
-          <p className="text-center text-lg text-label leading-7">
+          <p className="text-text-muted text-center text-lg leading-7">
             Нет аккаунта?{' '}
-            <a href="#" className="font-semibold text-primary hover:text-primary-hover underline">
+            <a href="#" className="text-primary hover:text-primary-hover font-semibold underline">
               Создать
             </a>
           </p>

@@ -7,8 +7,8 @@ interface SortIconProps {
   sortOrder: SortOrder
 }
 
-export default function SortIcon({ field, sortBy, sortOrder }: SortIconProps) {
-  if (sortBy !== field) return <ChevronsUpDown size={14} className="text-gray-400" />
-  if (sortOrder === 'asc') return <ChevronUp size={14} className="text-indigo-600" />
-  return <ChevronDown size={14} className="text-indigo-600" />
+export function SortIcon({ field, sortBy, sortOrder }: SortIconProps) {
+  if (sortBy !== field) return <ChevronsUpDown size={18} className="text-table-header" />
+  if (sortOrder === 'asc') return <ChevronUp size={18} className="text-primary" />
+  return <ChevronDown size={18} className="text-primary" />
 }
