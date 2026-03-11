@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/open-sans/400.css";
+@import "@fontsource/open-sans/500.css";
+@import "@fontsource/open-sans/600.css";
+@import "@fontsource/open-sans/700.css";
+
+@theme {
+  --font-inter: "Inter", sans-serif;
+  --font-open-sans: "Open Sans", sans-serif;
+  --color-form-bg-start: #F3F3F3;
+  --color-page-bg: #F9F9F9;
+  --color-muted: #e0e0e0;
+  --color-input-border: #ededed;
+  --color-input-icon: #c9c9c9;
+  --color-primary-outline: #367aff;
+  --color-primary: #242edb;
+  --color-primary-hover: #1b24c0;
+  --shadow-btn-primary: inset 0 -2px 0 1px rgba(0,0,0,.08), 0 8px 8px 0 rgba(54,122,255,.03);
+  --radius-card: 34px;
+  --radius-card-inner: 33px;
+  --shadow-card: 0 24px 32px 0 rgba(0, 0, 0, 0.04);
+  --shadow-inner: inset 0 4px 4px rgba(0, 0, 0, 0.17);
+  --color-label: #9c9c9c;
+}
+
+@utility form-label {
+  @apply mb-1.5 block text-lg font-medium;
+}
+
+@utility form-input {
+  @apply w-full rounded-xl border-2 border-input-border py-3.5 pr-13.5 pl-13.5 text-lg font-medium outline-none transition;
+}
+
+@utility input-icon-left {
+  @apply absolute top-1/2 left-4 -translate-y-1/2 text-input-icon;
+}
+
+@utility input-icon-right {
+  @apply absolute top-1/2 right-4 -translate-y-1/2 cursor-pointer text-input-icon hover:text-gray-600 focus:outline-indigo-500;
+}
+
+@utility btn {
+  @apply relative flex w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl py-4 px-2 text-lg font-semibold self-stretch transition disabled:opacity-60;
+}
+
+@utility btn-primary {
+  @apply bg-primary border border-primary-outline shadow-btn-primary text-white hover:bg-primary-hover;
+}
+
+@utility form-divider-line {
+  @apply h-px flex-1 bg-gray-200;
+}
+
+@utility checkbox-box {
+  @apply flex h-5 w-5 items-center justify-center rounded border-2 border-muted bg-transparent transition-colors duration-150;
+}
+
+@utility checkbox-box-checked {
+  @apply border-indigo-600 bg-indigo-600;
+}
+
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #232323;
+}
